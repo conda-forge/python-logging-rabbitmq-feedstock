@@ -1,0 +1,49 @@
+schema_version: 1
+
+context:
+  version: "2.0.0"
+
+package:
+  name: python-logging-rabbitmq
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/p/python-logging-rabbitmq/python-logging-rabbitmq-${{ version }}.tar.gz
+  sha256: fa848c6064e1a2d39e27b8a6f58e69a4195c372323195f86ad6063852a9d6b16
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    # setup.py lists it in setup_requires
+    - pytest-runner
+    - python ${{ python_min }}.*
+    - setuptools
+  run:
+    - pika >=0.13
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - python_logging_rabbitmq
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Send logs to RabbitMQ from Python/Django
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://github.com/albertomr86/python-logging-rabbitmq
+  repository: https://github.com/albertomr86/python-logging-rabbitmq
+  documentation: https://github.com/albertomr86/python-logging-rabbitmq/blob/master/README.md#python-logging-rabbitmq
+
+extra:
+  recipe-maintainers:
+    - chrisburr
