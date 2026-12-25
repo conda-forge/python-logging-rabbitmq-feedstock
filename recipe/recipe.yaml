@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "2.0.0"
+  version: "2.3.0"
 
 package:
   name: python-logging-rabbitmq
@@ -9,10 +9,10 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/python-logging-rabbitmq/python-logging-rabbitmq-${{ version }}.tar.gz
-  sha256: fa848c6064e1a2d39e27b8a6f58e69a4195c372323195f86ad6063852a9d6b16
+  sha256: f55029170084dd9c007ae911069e2dff27169614176e5207b186a841450f5363
 
 build:
-  number: 1
+  number: 0
   noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
 
